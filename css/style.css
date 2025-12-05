@@ -1,0 +1,95 @@
+  :root{
+      --gap: 1.25rem;
+      --padding-vertical: 5vh;
+      --bg-a: #0f2027;
+      --bg-b: #2c5364;
+      --bg-c: #203a43;
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(120deg, #3a1c71 0%, #d76d77 40%, #ffaf7b 100%);
+      color: #fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: var(--padding-vertical) 3vw;
+      box-sizing:border-box;
+    }
+
+    
+    ol.font-row{
+      width:100%;
+      display:flex;
+      gap: var(--gap);
+      padding:0;
+      margin:0;
+      list-style-position: inside;
+      counter-reset: item;
+    }
+
+    
+    ol.font-row > li{
+      flex: 1 1 0;
+      min-width: 0; 
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding: clamp(1rem, 3vh, 3rem);
+      background: rgba(255,255,255,0.06);
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25), inset 0 -2px 0 rgba(255,255,255,0.02);
+      backdrop-filter: blur(2px);
+      position:relative;
+      transition: transform .25s ease, box-shadow .25s ease;
+      font-size: clamp(20px, 6vw, 64px);
+      line-height: 1.05;
+      -webkit-font-smoothing:antialiased;
+    }
+ 
+    ol.font-row > li:hover{
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(0,0,0,0.35);
+    }
+
+    
+    ol.font-row > li::before{
+      counter-increment: item;
+      content: counter(item) ".";
+      position:absolute;
+      left: 10px;
+      top: 10px;
+      font-weight:700;
+      opacity:0.12;
+      font-size: 1.05em;
+    }
+
+ 
+    .dancing-script { font-family: "Dancing Script", cursive; }
+    .great-vibes    { font-family: "Great Vibes", cursive; }
+    .playfair       { font-family: "Playfair Display", serif; font-weight:700; }
+    .roboto         { font-family: "Roboto", system-ui, sans-serif; }
+    .bebas          { font-family: "Bebas Neue", "Impact", sans-serif; letter-spacing: 1px; text-transform: none; }
+
+   
+    .bebas { text-transform: uppercase; }
+
+    @media (max-width:700px){
+      ol.font-row{
+        flex-direction: column;
+      }
+      ol.font-row > li::before{
+        left: auto;
+        right: 12px;
+        top: 12px;
+      }
+    }
