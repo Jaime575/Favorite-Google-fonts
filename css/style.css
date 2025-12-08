@@ -1,0 +1,86 @@
+
+body {
+  margin: 0;
+  height: 100%;
+  background: linear-gradient(120deg, #3a1c71 0%, #d76d77 40%, #ffaf7b 100%);
+  font-family: Arial, sans-serif;
+}
+
+
+.wrap {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4vh 4vw;
+}
+
+
+.font-row {
+  width: 100%;
+  display: flex;
+  gap: 1.2rem;
+  padding: 0;
+  margin: 0;
+  list-style-position: inside;
+}
+
+.font-row li {
+  flex: 1 1 0;
+  padding: 2rem;
+  text-align: center;
+  font-size: clamp(24px, 6vw, 60px);
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: white;
+  backdrop-filter: blur(2px);
+  position: relative;
+  transition: 0.25s ease;
+}
+
+
+.font-row li:hover {
+  transform: translateY(-6px);
+}
+
+
+.font-row li::before {
+  counter-increment: list-num;
+  content: counters(list-num, "") ".";
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  opacity: 0.12;
+  font-size: 1.2em;
+}
+
+
+.dancing-script {
+  font-family: "Dancing Script", cursive;
+}
+
+.great-vibes {
+  font-family: "Great Vibes", cursive;
+}
+
+.playfair {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+}
+
+.roboto {
+  font-family: "Roboto", sans-serif;
+}
+
+.bebas {
+  font-family:"Bebas Neue", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+
+@media (max-width: 700px) {
+  .font-row {
+    flex-direction: column;
+  }
+}
